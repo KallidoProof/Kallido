@@ -1,0 +1,51 @@
+{
+  "name": "kallido",
+  "version": "1.1.0",
+  "description": "Anchor and inspect Kallido decision records on Solana.",
+  "author": "Kallido",
+  "license": "UNLICENSED",
+  "homepage": "https://kallido.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KallidoProof/Kallido.git"
+  },
+  "keywords": ["kallido", "solana", "decision-records", "sha256", "ai-agent"],
+  "engines": { "node": ">=20.0.0" },
+  "files": ["dist", "README.md"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.mts", "default": "./dist/index.mjs" },
+      "require": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+    },
+    "./vercel": {
+      "import": { "types": "./dist/integrations/vercel.d.mts", "default": "./dist/integrations/vercel.mjs" },
+      "require": { "types": "./dist/integrations/vercel.d.ts", "default": "./dist/integrations/vercel.js" }
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "test:watch": "vitest",
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "20.16.11",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "esbuild": "^0.28.2",
+    "nanoid": "^3.3.18",
+    "js-yaml": "^4.3.2"
+  }
+}

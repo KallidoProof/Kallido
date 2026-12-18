@@ -1,0 +1,22 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-lint
+        name: Check Python SDK rules
+        files: ^python-sdk/
+        types: [python]
+        language: system
+        entry: ruff check --fix --config python-sdk/pyproject.toml
+      - id: ruff-format
+        name: Format Python SDK sources
+        files: ^python-sdk/
+        types: [python]
+        language: system
+        entry: ruff format --config python-sdk/pyproject.toml
+      - id: mypy
+        name: Validate Python SDK types
+        files: ^python-sdk/
+        types: [python]
+        language: system
+        pass_filenames: false
+        entry: make -C python-sdk typecheck

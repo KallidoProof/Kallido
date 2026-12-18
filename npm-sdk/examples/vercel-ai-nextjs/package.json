@@ -1,0 +1,17 @@
+{
+  "name": "kallido-vercel-ai-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Next.js API route with Kallido + Vercel AI SDK automatic anchoring",
+  "scripts": {
+    "dev": "npx tsx main.ts"
+  },
+  "dependencies": {
+    "kallido": "^1.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "license": "UNLICENSED"
+}

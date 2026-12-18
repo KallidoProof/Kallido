@@ -1,0 +1,98 @@
+name: App CI
+
+# Checks the application against a disposable PostgreSQL database: type
+# checking, the initial migration, server startup, the published API contract,
+# visit and conversion events, and webhook delivery leases.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'npm-sdk/**'
+      - 'python-sdk/**'
+      - '**/*.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - 'npm-sdk/**'
+      - 'python-sdk/**'
+      - '**/*.md'
+
+jobs:
+  app-contract:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: app_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgres://ci:ci@localhost:5432/app_ci
+      SESSION_SECRET: ci-only-session-secret-not-a-real-credential
+      NODE_ENV: development
+      PORT: 5000
+      TEST_BASE_URL: http://127.0.0.1:5000
+      TZ: UTC
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run check
+
+      - name: Apply database migrations
+        run: npx drizzle-kit migrate
+
+      - name: Start server
+        run: |
+          nohup npx tsx server/index.ts > server.log 2>&1 &
+          echo $! > server.pid
+
+      - name: Wait for server readiness
+        run: |
+          for i in $(seq 1 60); do
+            # /v1/health is an operational health gate and correctly returns
+            # 503 in CI when optional blockchain/signer settings are absent.
+            # Use a lightweight public route for process readiness instead.
+            if curl -sf "$TEST_BASE_URL/v1/commerce/openapi.json" > /dev/null; then
+              echo "Server is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Server failed to become ready in 120s" >&2
+          tail -100 server.log >&2
+          exit 1
+
+      - name: Run application suites
+        env:
+          NODE_ENV: test
+        run: npx vitest run
+
+      - name: Show server log on failure
+        if: failure()
+        run: tail -200 server.log || true
+
+      - name: Stop server
+        if: always()
+        run: kill "$(cat server.pid)" 2>/dev/null || true

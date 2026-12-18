@@ -1,0 +1,29 @@
+name: Anchor on Release Tag
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  anchor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: npm run build && zip -r build.zip dist/
+
+      - name: Anchor with Kallido
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: anchor
+        uses: KallidoProof/Kallido/github-action@main
+        with:
+          api_key: ${{ secrets.KALLIDO_API_KEY }}
+          files: 'build.zip'
+          fail_on_error: 'true'
+
+      - name: Upload record manifest to Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.anchor.outputs.record_json }}

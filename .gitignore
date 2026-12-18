@@ -1,0 +1,62 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+
+.cache/
+.config/
+.local/
+.upm/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build artifacts
+*.tsbuildinfo
+*.egg-info/
+python-sdk/dist/
+pr-ostack/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# MCP Registry tokens
+.mcpregistry_github_token
+.mcpregistry_registry_token
+
+# Attached assets (development only)
+attached_assets/
+
+# Design guidelines (development only)
+design_guidelines.md
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+python-sdk/build/
+
+# Packaging
+*.tgz
+*.zip

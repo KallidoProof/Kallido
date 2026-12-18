@@ -1,0 +1,33 @@
+name: Anchor Agent Decision
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
+
+jobs:
+  anchor-agent-output:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run agent and export output
+        run: node ./scripts/run-agent.js > agent-output.json
+
+      - name: Anchor agent output on-chain
+        id: anchor
+        uses: KallidoProof/Kallido/github-action@main
+        with:
+          api_key: ${{ secrets.KALLIDO_API_KEY }}
+          files: 'agent-output.json'
+          author: 'example-worker'
+          metadata: >-
+            {"model_hash":"sha256:abc123...","strategy_hash":"sha256:def456...",
+            "confidence_level":0.92,"decision_id":"trade-${{ github.run_id }}",
+            "threshold_stage":"final"}
+
+      - name: Fail fast if anchoring failed
+        if: steps.anchor.outputs.failed_count != '0'
+        run: |
+          echo "Agent decision was not anchored."
+          exit 1

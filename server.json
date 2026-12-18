@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.KallidoProof/kallido",
+  "description": "Anchor a plan's hash on Solana before acting. Check the record and link the outcome.",
+  "title": "Kallido",
+  "websiteUrl": "https://kallido.xyz",
+  "repository": {
+    "url": "https://github.com/KallidoProof/Kallido",
+    "source": "github"
+  },
+  "version": "2.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kallido.xyz/mcp",
+      "headers": [
+        {
+          "description": "Set Bearer <key> for account tools. Call start_trial without this header to obtain a key.",
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ]
+    }
+  ]
+}

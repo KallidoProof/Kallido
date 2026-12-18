@@ -1,0 +1,77 @@
+name: Check and release the Python client
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths: ["python-sdk/**", ".github/workflows/python-sdk.yml"]
+    branches: [main]
+  push:
+    paths: ["python-sdk/**", ".github/workflows/python-sdk.yml"]
+    branches: [main]
+
+defaults:
+  run:
+    working-directory: python-sdk
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [lint, typecheck, hooks]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Prepare development tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Run SDK checks
+        if: matrix.check != 'hooks'
+        run: make ${{ matrix.check }}
+      - name: Check repository hooks
+        if: matrix.check == 'hooks'
+        working-directory: .
+        run: pre-commit run --all-files --config python-sdk/.pre-commit-config.yaml
+
+  package:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        runtime: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.runtime }}
+      - name: Install test and packaging tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build -e ".[dev]"
+      - name: Exercise client behavior
+        run: make test
+      - name: Create wheel and source archive
+        run: python -m build
+
+  publish:
+    if: github.event_name == 'release' && github.event.action == 'published'
+    needs: [quality, package]
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Prepare release distributions
+        run: |
+          python -m pip install build twine
+          python -m build
+      - name: Upload distributions to PyPI
+        run: python -m twine upload dist/*
+        env:
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+          TWINE_USERNAME: __token__

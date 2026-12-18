@@ -1,0 +1,71 @@
+name: kallido_anchor
+display_name: Kallido Blockchain Record
+description: Hash a DeerFlow output and anchor its digest with public metadata.
+category: records
+author: Kallido
+version: "1.0.0"
+homepage: https://kallido.xyz
+repository: https://github.com/KallidoProof/Kallido
+
+parameters:
+  - name: content
+    type: string
+    required: true
+    description: The text content to anchor on-chain.
+  - name: name
+    type: string
+    required: false
+    default: "deerflow-output.json"
+    description: A descriptive name for the record.
+  - name: author
+    type: string
+    required: false
+    description: >
+      Override the agent name used in the record metadata.
+      Defaults to the skill's configured agent_name.
+  - name: rationale
+    type: string
+    required: false
+    default: "skill_record"
+    description: >
+      Public classification hashed by the Python client.
+
+output:
+  type: json
+  fields:
+    - name: record_id
+      type: string
+      description: Unique identifier for the blockchain record.
+    - name: hash
+      type: string
+      description: SHA-256 hash of the anchored content.
+    - name: tx
+      type: string
+      description: Solana transaction signature anchoring the record.
+    - name: status
+      type: string
+      description: Record state (pending, final or failed).
+
+example:
+  input: |
+    {
+      "content": "Q3 revenue analysis: $4.2M, up 15% YoY",
+      "name": "q3-analysis.json",
+      "rationale": "earnings_record"
+    }
+  output: |
+    {
+      "record_id": "record-abc123",
+      "hash": "a1b2c3d4e5f6...",
+      "tx": null,
+      "status": "pending"
+    }
+
+dependencies:
+  python:
+    - "kallido>=1.0.0"
+
+env:
+  - name: KALLIDO_API_KEY
+    required: true
+    description: Your Kallido API key (get one at https://kallido.xyz).

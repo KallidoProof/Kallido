@@ -1,0 +1,77 @@
+name: Kallido Anchor
+description: Record the SHA-256 digest of each matching artifact on Solana.
+author: Kallido
+branding:
+  icon: shield
+  color: green
+inputs:
+  api_key:
+    description: Kallido write key stored in GitHub Secrets
+    required: true
+  files:
+    description: Space-separated paths or glob patterns
+    required: true
+  author:
+    description: Public author label
+    required: false
+  metadata:
+    description: JSON object containing public decision fields
+    required: false
+    default: '{}'
+  fail_on_error:
+    description: Fail the step if any requested file cannot be anchored
+    default: 'true'
+  max_retries:
+    description: Maximum HTTP attempts per file
+    default: '3'
+  api_url:
+    description: Kallido service origin
+    default: https://kallido.xyz
+outputs:
+  record_ids:
+    description: Record IDs in input order
+    value: ${{ steps.anchor.outputs.record_ids }}
+  record_urls:
+    description: Public record links
+    value: ${{ steps.anchor.outputs.record_urls }}
+  badge_urls:
+    description: SVG badge links
+    value: ${{ steps.anchor.outputs.badge_urls }}
+  badge_markdown:
+    description: Linked badges in Markdown
+    value: ${{ steps.anchor.outputs.badge_markdown }}
+  record_json:
+    description: Path to the JSON artifact manifest
+    value: ${{ steps.anchor.outputs.record_json }}
+  anchored_count:
+    description: Number of accepted files
+    value: ${{ steps.anchor.outputs.anchored_count }}
+  failed_count:
+    description: Number of unsuccessful files
+    value: ${{ steps.anchor.outputs.failed_count }}
+  summary:
+    description: File counts for this run
+    value: ${{ steps.anchor.outputs.summary }}
+  record_id:
+    description: First accepted record ID
+    value: ${{ steps.anchor.outputs.record_id }}
+  record_url:
+    description: First accepted record URL
+    value: ${{ steps.anchor.outputs.record_url }}
+  hash:
+    description: First accepted SHA-256 digest
+    value: ${{ steps.anchor.outputs.hash }}
+runs:
+  using: composite
+  steps:
+    - id: anchor
+      shell: bash
+      env:
+        KALLIDO_KEY: ${{ inputs.api_key }}
+        PATTERNS: ${{ inputs.files }}
+        AUTHOR: ${{ inputs.author }}
+        META: ${{ inputs.metadata }}
+        ORIGIN: ${{ inputs.api_url }}
+        MAX_ATTEMPTS: ${{ inputs.max_retries }}
+        FAIL_ON_ERROR: ${{ inputs.fail_on_error }}
+      run: bash "$GITHUB_ACTION_PATH/anchor.sh"

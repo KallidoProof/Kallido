@@ -1,0 +1,60 @@
+name: Check and release the Node client
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths: ["npm-sdk/**", ".github/workflows/npm-sdk.yml"]
+    branches: [main]
+  push:
+    paths: ["npm-sdk/**", ".github/workflows/npm-sdk.yml"]
+    branches: [main]
+
+defaults:
+  run:
+    working-directory: npm-sdk
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        node: [20, 22]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: npm-sdk/package-lock.json
+      - name: Restore locked dependencies
+        run: npm ci
+      - name: Check source style and types
+        run: |
+          npm run lint
+          npm run typecheck
+      - name: Exercise the SDK
+        run: npm test
+      - name: Produce both module formats
+        run: npm run build
+
+  publish:
+    if: github.event_name == 'release' && github.event.action == 'published'
+    needs: verify
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+      - name: Prepare release files
+        run: |
+          npm ci
+          npm run build
+      - name: Upload the public package
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,25 @@
+name: Anchor Release
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  anchor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: npm run build && zip -r build.zip dist/
+
+      - name: Anchor with Kallido
+        id: anchor
+        uses: KallidoProof/Kallido/github-action@main
+        with:
+          api_key: ${{ secrets.KALLIDO_API_KEY }}
+          files: 'build.zip'
+          author: 'example-ci'
+
+      - name: Show record
+        run: echo "Record links ${{ steps.anchor.outputs.record_urls }}"
