@@ -148,6 +148,7 @@ p > .pv-lk:hover, .dc-note__b > .pv-lk:hover { color: var(--pv-accent-text); tex
   .pv-nav__menu { display: inline-flex; }
   .pv-nav__right .pv-lk, .pv-nav__right .pv-btn--accent { display: none; }
 }
+@media (min-width: 961px) and (max-width: 1120px) { .pv-nav__in { padding: 0 18px; gap: 12px; } .pv-nav__links { gap: 12px; } .pv-nav__right { gap: 10px; } }
 @media (min-width: 961px) { .pv-mnav { display: none; } .pv-nav__right .pv-btn--mobile { display: none; } }
 @media (max-width: 960px) { .pv-nav__right .pv-btn--mobile { display: inline-flex; box-shadow: none; } }
 
