@@ -1014,7 +1014,7 @@ review_each(batch["results"])` },
             <div className="pv-eyebrow">11 / Pricing</div>
             <h2 className="pv-sec-title lp-mt">Pay per record. <em>Start with 10 free.</em></h2>
             <p className="pv-lede lp-mt-s">Check the live price before you submit.</p>
-            <p className="pv-lede lp-mt-s" style={{ color: "var(--pv-ink-mid)" }}>Pay with USDC on Solana, with $KALLIDO, or by card.</p>
+            <p className="pv-lede lp-mt-s" style={{ color: "var(--pv-ink-mid)" }}>Pay with USDC on Solana, with $KALLI, or by card.</p>
           </div>
           <div className="lp-price__card">
             <div className="lp-price__head">

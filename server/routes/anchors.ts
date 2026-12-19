@@ -83,7 +83,7 @@ export function registerAnchorsRoutes(app: Express) {
       let paidAmount: string | null = null;
       if (!isAdmin) {
         if (!paymentTxHash) {
-          return sendError(res, 402, { message: "Payment required: send $KALLIDO to the Kallido treasury and provide paymentTxHash." });
+          return sendError(res, 402, { message: "Payment required: send $KALLI to the Kallido treasury and provide paymentTxHash." });
         }
         const [usedPayment] = await db.select({ id: anchors.id }).from(anchors).where(eq(anchors.paymentTxHash, paymentTxHash));
         if (usedPayment) {
@@ -91,14 +91,14 @@ export function registerAnchorsRoutes(app: Express) {
         }
         const { isKallidoPaymentConfigured, getKallidoTreasury, getKallidoTokenAddress, minAcceptedBaseUnits } = await import("../kallidoPrice");
         if (!isKallidoPaymentConfigured()) {
-          return sendError(res, 503, { message: "$KALLIDO payments are not configured yet." });
+          return sendError(res, 503, { message: "$KALLI payments are not configured yet." });
         }
         let quoted: bigint;
         try {
           quoted = BigInt((await getAnchorPriceKallido()).priceKallido);
         } catch (e) {
-          logger.withRequest(req).warn("KALLIDO price unavailable", { error: (e as Error).message });
-          return sendError(res, 503, { message: "The $KALLIDO price is temporarily unavailable. Please retry in a few minutes." });
+          logger.withRequest(req).warn("KALLI price unavailable", { error: (e as Error).message });
+          return sendError(res, 503, { message: "The $KALLI price is temporarily unavailable. Please retry in a few minutes." });
         }
         const { verifyTransactionOnChain } = await import("../verifyTransaction");
         const v = await verifyTransactionOnChain(paymentTxHash, getKallidoTreasury()!, minAcceptedBaseUnits(quoted).toString(), { tokenAddress: getKallidoTokenAddress()! });
@@ -106,7 +106,7 @@ export function registerAnchorsRoutes(app: Express) {
           return sendError(res, 402, { message: "Payment is not yet confirmed on Solana. Please retry in a few seconds.", detail: v.error });
         }
         if (!v.verified) {
-          logger.withRequest(req).warn("KALLIDO payment verification failed", { paymentTxHash, error: v.error });
+          logger.withRequest(req).warn("KALLI payment verification failed", { paymentTxHash, error: v.error });
           return sendError(res, 402, { message: "Payment verification failed", detail: v.error });
         }
         if (!v.sender || v.sender !== walletAddress) {
@@ -134,7 +134,7 @@ export function registerAnchorsRoutes(app: Express) {
             chainStatus: "pending",
             isPublic: true,
             authMethod: "web",
-            metadata: paidAmount ? { payment: { asset: "KALLIDO", amount_base_units: paidAmount, tx_hash: paymentTxHash } } : null,
+            metadata: paidAmount ? { payment: { asset: "KALLI", amount_base_units: paidAmount, tx_hash: paymentTxHash } } : null,
           })
           .returning();
       } catch (insertErr: any) {
@@ -272,7 +272,7 @@ export function registerAnchorsRoutes(app: Express) {
   app.post("/api/blockchain/broadcast", isWalletAuthenticated, (_req: any, res) => {
     sendError(res, 410, {
       code: "endpoint_retired",
-      message: "Send the $KALLIDO payment from your wallet, then POST /api/anchors with paymentTxHash.",
+      message: "Send the $KALLI payment from your wallet, then POST /api/anchors with paymentTxHash.",
     });
   });
 

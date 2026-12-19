@@ -1,7 +1,7 @@
-// $KALLIDO payments on the website and through ACP, against a local server and
+// $KALLI payments on the website and through ACP, against a local server and
 // scripts/solana-devnode.mjs. The server and this script share KALLIDO_MINT and
 // KALLIDO_TREASURY_ADDRESS; use fixed pricing so the quote is predictable:
-//   KALLIDO_PRICE_MODE=fixed KALLIDO_FIXED_USD=0.002  → 5 KALLIDO per $0.01 record
+//   KALLIDO_PRICE_MODE=fixed KALLIDO_FIXED_USD=0.002  → 5 KALLI per $0.01 record
 import {
   address, appendTransactionMessageInstructions, createKeyPairSignerFromBytes, createTransactionMessage,
   getBase64EncodedWireTransaction, getSignatureFromTransaction, pipe, setTransactionMessageFeePayerSigner,
@@ -56,12 +56,12 @@ const record = (api, fileHash, paymentTxHash) => api("/api/anchors", { method: "
 }) });
 const signature = /^[1-9A-HJ-NP-Za-km-z]{86,88}$/;
 
-console.log("A. Website: pay $KALLIDO from the signed-in wallet");
+console.log("A. Website: pay $KALLI from the signed-in wallet");
 const alice = await newUser();
 const api = client();
 ok("login", (await login(api, alice)).status === 200);
 const price = BigInt((await api("/v1/pricing")).body.kallido.price_kallido);
-ok("price = 5 KALLIDO", price === units(5), `price=${price}`);
+ok("price = 5 KALLI", price === units(5), `price=${price}`);
 ok("no payment → 402", (await record(api, sha("a0" + Date.now()))).status === 402);
 const p1 = await pay(alice, price);
 const c1 = await record(api, sha("a1" + Date.now()), p1);
@@ -81,15 +81,15 @@ const final1 = c1.body.id ? await ownRecordConfirmed(c1.body.id) : null;
 ok("record final on Solana", !!final1, final1 ? `after ~${final1}s` : "");
 ok("same payment reused for another file → 409", (await record(api, sha("a2" + Date.now()), p1)).status === 409);
 const cu = await record(api, sha("a3" + Date.now()), await pay(alice, units(1)));
-ok("underpaid (1 of 5 KALLIDO) → 402", cu.status === 402 && /Insufficient/i.test(JSON.stringify(cu.body)), JSON.stringify(cu.body).slice(0, 120));
-ok("4.6 KALLIDO (within 10% tolerance) → 201", (await record(api, sha("a4" + Date.now()), await pay(alice, units(4.6)))).status === 201);
+ok("underpaid (1 of 5 KALLI) → 402", cu.status === 402 && /Insufficient/i.test(JSON.stringify(cu.body)), JSON.stringify(cu.body).slice(0, 120));
+ok("4.6 KALLI (within 10% tolerance) → 201", (await record(api, sha("a4" + Date.now()), await pay(alice, units(4.6)))).status === 201);
 const bob = await newUser();
 const stolen = await record(api, sha("a5" + Date.now()), await pay(bob, price));
 ok("someone else's payment → 403", stolen.status === 403, `status=${stolen.status}`);
 const solOnly = await send(alice, (signer) => [getTransferSolInstruction({ source: signer, destination: address(TREASURY), amount: 10_000_000n })]);
-ok("plain SOL transfer is not a KALLIDO payment → 402", (await record(api, sha("a6" + Date.now()), solOnly)).status === 402);
+ok("plain SOL transfer is not a KALLI payment → 402", (await record(api, sha("a6" + Date.now()), solOnly)).status === 402);
 
-console.log("B. ACP: agent pays $KALLIDO via checkout");
+console.log("B. ACP: agent pays $KALLI via checkout");
 const anon = client();
 const reg = await anon("/v1/agents", { method: "POST", body: JSON.stringify({ agent_name: "acp-e2e-" + Date.now() }) });
 const auth = { authorization: `Bearer ${reg.body.api_key}` };

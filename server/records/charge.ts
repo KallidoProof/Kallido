@@ -69,7 +69,7 @@ function unauthenticated(res: Response, mode: Mode, baseUrl: string) {
     options: [
       { type: "free_trial", method: "POST", url: `${baseUrl}/v1/agents`, body: { agent_name: "your-agent-name" }, free_records: TRIAL_QUOTA, description: `${TRIAL_QUOTA} free records, no wallet needed` },
       { type: "api_key", header: "Authorization: Bearer kd_xxx", description: "Use an existing API key" },
-      { type: "x402", price: `Current live price — see ${baseUrl}/v1/pricing`, network: "Base (USDC)", description: "Pay per use, no account needed" },
+      { type: "x402", price: `Current live price — see ${baseUrl}/v1/pricing`, network: "Solana (USDC)", description: "Pay per use, no account needed" },
     ],
     ...(mode === "record" ? {
       next_action: {

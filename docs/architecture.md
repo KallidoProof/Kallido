@@ -45,7 +45,7 @@ Each confirmed minor incident costs 6 points and each confirmed major incident c
 
 ## Payment and integration boundaries
 
-- $KALLIDO transfers on Solana fund Commerce orders. The server checks the payer, recipient, token balance change and transaction. The quote uses price samples from the pump.fun bonding curve, or from the PumpSwap pool after graduation. If pricing is unavailable, the service refuses the paid order.
+- $KALLI transfers on Solana fund Commerce orders. The server checks the payer, recipient, token balance change and transaction. The quote uses price samples from the pump.fun bonding curve, or from the PumpSwap pool after graduation. If pricing is unavailable, the service refuses the paid order.
 - x402 settles USDC on Solana. Stripe and USDC credit packs add balance to an account. A signed Stripe event fulfills a card order.
 - MCP exposes the same record workflow to agent clients.
 

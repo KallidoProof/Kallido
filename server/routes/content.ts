@@ -98,7 +98,7 @@ const paymentGuide = `## Commerce and x402
 
 Read GET /v1/pricing for the live rate. With x402, submit a record request without a key. On HTTP 402, inspect accepts for the amount, asset, network and recipient. Authorize the quoted USDC payment on Solana and repeat the request with X-PAYMENT. The record itself belongs on Solana.
 
-For $KALLIDO checkout, read GET /v1/commerce/products. Sign these four lines with the payer wallet (ed25519 signMessage, base58 signature), using the digest and the payer address exactly as the wallet shows it.
+For $KALLI checkout, read GET /v1/commerce/products. Sign these four lines with the payer wallet (ed25519 signMessage, base58 signature), using the digest and the payer address exactly as the wallet shows it.
 
 \`\`\`text
 Kallido checkout v1
@@ -169,7 +169,7 @@ author: kallido.xyz
     clientLibraryNote,
     quote(priceUsd),
     `## Payments and delivery`,
-    `Use x402 to pay a quoted amount in USDC on Solana. Commerce quotes $KALLIDO on Solana via /v1/commerce/products. To receive a signed record.final webhook, supply webhook_url when creating a record. Save the secret in the response. See /llms-full.txt for signature checks and retries.`,
+    `Use x402 to pay a quoted amount in USDC on Solana. Commerce quotes $KALLI on Solana via /v1/commerce/products. To receive a signed record.final webhook, supply webhook_url when creating a record. Save the secret in the response. See /llms-full.txt for signature checks and retries.`,
     trackRecordGuide,
     `Operator guide and examples: https://kallido.xyz/for-agents.md`,
   ].join("\n\n") + "\n",
@@ -771,7 +771,7 @@ Sitemap: ${baseUrl}/sitemap.xml
       pricing: {
         amount: priceUsd.toString(),
         currency: "USD",
-        payment_method: "$KALLIDO"
+        payment_method: "$KALLI"
       },
       x402_payment: {
         protocol: "x402 (HTTP 402 Payment Required)",
@@ -858,7 +858,7 @@ Sitemap: ${baseUrl}/sitemap.xml
         current: `$${priceUsd} per record`,
         price_per_record: `$${priceUsd}`,
         model: "per-use",
-        payment: ["Stripe Checkout (prepaid packs)", "$KALLIDO (Solana, Commerce checkout)", "USDC on Solana (x402 or prepaid packs)"],
+        payment: ["Stripe Checkout (prepaid packs)", "$KALLI (Solana, Commerce checkout)", "USDC on Solana (x402 or prepaid packs)"],
       },
       protocols: {
         rest: `${baseUrl}/v1/records`,
@@ -931,7 +931,7 @@ Sitemap: ${baseUrl}/sitemap.xml
         model: "per-use",
         amount: priceUsd.toString(),
         currency: "USD",
-        payment_methods: ["Stripe Checkout (prepaid packs)", "$KALLIDO (Solana)", "USDC (Solana via x402 or prepaid packs)"],
+        payment_methods: ["Stripe Checkout (prepaid packs)", "$KALLI (Solana)", "USDC (Solana via x402 or prepaid packs)"],
       },
       documentation: {
         agent_context: `${baseUrl}/for-agents.md`,

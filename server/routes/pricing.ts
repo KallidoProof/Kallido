@@ -37,7 +37,7 @@ export function registerPricingRoutes(app: Express) {
         price_kallido: kallido.available ? kallido.price_kallido : null,
         receiver_address: kallido.available ? kallido.receiver_address : null,
         payment_methods: [
-          { method: "KALLIDO", description: "Pay in $KALLIDO on Solana at the 30-minute median price from pump.fun" },
+          { method: "KALLI", description: "Pay in $KALLI on Solana at the 30-minute median price from pump.fun" },
           { method: "USDC", description: "Pay in USDC on Solana via the x402 protocol" },
         ],
       });

@@ -102,7 +102,7 @@ it("keeps integration metadata free of raw prompts, goals and rationale document
 
 it("documents card checkout alongside token and USDC payments", () => {
   const docs = ["README.md", reference, ...site].map(read).join("\n");
-  for (const fact of ["USDC", "x402", "$KALLIDO", "Commerce", "/api/credits/stripe/checkout", "/api/credits/stripe/status/"]) {
+  for (const fact of ["USDC", "x402", "$KALLI", "Commerce", "/api/credits/stripe/checkout", "/api/credits/stripe/status/"]) {
     expect(docs).toContain(fact);
   }
   expect(docs).toMatch(/additional (payment )?option/i);

@@ -9,7 +9,7 @@ const pages = [
   "/agents", "/rankings", "/standard", "/alignment", "/explorer", "/how-it-works", "/for-agents",
 ];
 const primary = [
-  ["How it works", "/how-it-works"], ["Explorer", "/explorer"], ["Agents", "/rankings"], ["Standard", "/standard"], ["$KALLIDO", "/token"],
+  ["How it works", "/how-it-works"], ["Explorer", "/explorer"], ["Agents", "/rankings"], ["Standard", "/standard"], ["$KALLI", "/token"],
 ];
 const developer = [
   ["Developer hub", "/developers"], ["API reference", "/docs"], ["For AI agents", "/for-agents"],

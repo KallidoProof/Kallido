@@ -99,7 +99,7 @@ async function poolPriceInSol(pool: Address, mint: Address): Promise<number> {
   const data = await accountBytes(pool);
   if (!data) throw new Error("PumpSwap pool not found");
   const vaults = decodePoolVaults(data);
-  if (vaults.baseMint !== mint) throw new Error("PumpSwap pool does not trade KALLIDO as its base token");
+  if (vaults.baseMint !== mint) throw new Error("PumpSwap pool does not trade KALLI as its base token");
   const rpc = getRpc();
   const [base, quote] = await Promise.all([
     rpc.getTokenAccountBalance(address(vaults.baseVault)).send(),
@@ -107,11 +107,11 @@ async function poolPriceInSol(pool: Address, mint: Address): Promise<number> {
   ]);
   const baseUi = Number(base.value.amount) / 10 ** base.value.decimals;
   const quoteUi = Number(quote.value.amount) / 10 ** quote.value.decimals;
-  if (!(baseUi > 0)) throw new Error("PumpSwap pool has no KALLIDO liquidity");
+  if (!(baseUi > 0)) throw new Error("PumpSwap pool has no KALLI liquidity");
   return quoteUi / baseUi;
 }
 
-/** Spot KALLIDO price in SOL: the bonding curve while trading on pump.fun, the PumpSwap pool after graduation. */
+/** Spot KALLI price in SOL: the bonding curve while trading on pump.fun, the PumpSwap pool after graduation. */
 export async function readSpotPriceInSol(): Promise<number> {
   const mint = getKallidoTokenAddress();
   if (!mint) throw new Error("KALLIDO_MINT not configured");
@@ -122,7 +122,7 @@ export async function readSpotPriceInSol(): Promise<number> {
     if (!curve.complete) return curvePriceInSol(curve, await getKallidoDecimals());
   }
   if (pool && isSolanaAddress(pool)) return poolPriceInSol(address(pool), mint);
-  throw new Error(curveData ? "KALLIDO graduated from the bonding curve; set KALLIDO_PUMPSWAP_POOL" : "KALLIDO bonding curve not found");
+  throw new Error(curveData ? "KALLI graduated from the bonding curve; set KALLIDO_PUMPSWAP_POOL" : "KALLI bonding curve not found");
 }
 
 let solUsdCache: { usd: number; at: number } | null = null;
@@ -184,7 +184,7 @@ export function startKallidoPriceSampler(): void {
     try {
       recordPriceSample(await readSpotPriceInSol());
     } catch (e) {
-      logger.warn("KALLIDO price sample failed", { component: "kallido-price", error: (e as Error).message });
+      logger.warn("KALLI price sample failed", { component: "kallido-price", error: (e as Error).message });
     }
   };
   void tick();
@@ -209,7 +209,7 @@ export async function getKallidoUsd(): Promise<{ kallidoUsd: number; mode: Kalli
     return { kallidoUsd: v, mode: "fixed" };
   }
   const m = medianPriceInQuote();
-  if (!m) throw new Error("KALLIDO price warming up: not enough price samples yet");
+  if (!m) throw new Error("KALLI price warming up: not enough price samples yet");
   return { kallidoUsd: m.price * (await getQuoteUsd()), mode: "pump", samples: m.samples };
 }
 
@@ -223,7 +223,7 @@ export async function quoteKallido(priceUsd: number): Promise<KallidoQuote> {
 }
 
 export function usdToBaseUnits(priceUsd: number, kallidoUsd: number, decimals: number): bigint {
-  if (!(kallidoUsd > 0) || !Number.isFinite(kallidoUsd)) throw new Error("invalid KALLIDO/USD");
+  if (!(kallidoUsd > 0) || !Number.isFinite(kallidoUsd)) throw new Error("invalid KALLI/USD");
   const usdFp = BigInt(Math.round(priceUsd * 1e12)) * 10n ** 6n;
   // kallidoUsd × 1e18 keeps precision for very small prices
   const rateFp = BigInt(Math.max(1, Math.round(Number(kallidoUsd.toPrecision(15)) * 1e18)));

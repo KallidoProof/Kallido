@@ -45,7 +45,7 @@ it("reads batch totals and receipts together", () => {
 });
 
 it("maps open pricing tiers and both payment methods", () => {
-  const methods = [{ name: "$KALLIDO" }, { name: "USDC" }];
+  const methods = [{ name: "$KALLI" }, { name: "USDC" }];
   const info = parsePricingInfo({ protocol: "kallido", payment_methods: methods,
     tiers: [{ price_usd: 0.01, min: 0, max: null }], price_usd: 0.01 });
   expect(info).toMatchObject({ protocol: "kallido", priceUsd: 0.01, paymentMethods: methods,

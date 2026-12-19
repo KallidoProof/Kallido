@@ -145,7 +145,7 @@ export function buildPrepaidCreditsBlock(baseUrl: string) {
       "1000_records": `Current live total — see ${baseUrl}/v1/pricing`,
       "10000_records": `Current live total — see ${baseUrl}/v1/pricing`,
     },
-    network: "Base (USDC)",
+    network: "Solana (USDC)",
   };
 }
 

@@ -7,7 +7,7 @@ export const PUBLIC_PRIMARY_NAV = [
   { href: "/explorer", label: "Explorer" },
   { href: "/rankings", label: "Agents" },
   { href: "/standard", label: "Standard" },
-  { href: "/token", label: "$KALLIDO" },
+  { href: "/token", label: "$KALLI" },
 ] as const;
 
 export const PUBLIC_DEVELOPER_NAV = [
@@ -35,7 +35,7 @@ export const PUBLIC_FOOTER_COLUMNS = [
       { href: "/how-it-works", label: "How it works" },
       { href: "/demo", label: "Interactive demo" },
       { href: "/#pricing", label: "Pricing" },
-      { href: "/token", label: "$KALLIDO token" },
+      { href: "/token", label: "$KALLI token" },
       { href: "/#faq", label: "FAQ" },
     ],
   },

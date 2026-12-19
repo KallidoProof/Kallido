@@ -34,7 +34,7 @@ Load server settings from the process environment. The [example configuration](.
 
 | Setting | Use |
 | --- | --- |
-| `KALLIDO_MINT`, `KALLIDO_TREASURY_ADDRESS` | $KALLIDO mint and the wallet that receives $KALLIDO payments. Use a treasury separate from the operator. Token-2022 and classic SPL mints both work. |
+| `KALLIDO_MINT`, `KALLIDO_TREASURY_ADDRESS` | $KALLI mint and the wallet that receives $KALLI payments. Use a treasury separate from the operator. Token-2022 and classic SPL mints both work. |
 | `KALLIDO_PRICE_MODE`, `KALLIDO_FIXED_USD` | `pump` reads the pump.fun bonding curve (and the PumpSwap pool after graduation); `fixed` uses an explicit USD value per token for testing. |
 | `KALLIDO_PUMPSWAP_POOL` | PumpSwap pool address, required once the token has left the bonding curve |
 | `KALLIDO_TWAP_WINDOW_MS`, `KALLIDO_TWAP_SAMPLE_MS`, `KALLIDO_TWAP_MIN_SAMPLES` | Median price window, sampling interval and minimum count. Defaults are 30 minutes, 60 seconds and five samples. SOL/USD comes from CoinGecko. |

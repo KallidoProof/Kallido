@@ -48,7 +48,7 @@ Expect up to five attempts with delays of 10, 40, 160 and 640 seconds. Commit th
 
 - **SDKs** — The [TypeScript](npm-sdk/README.md) and [Python](python-sdk/README.md) clients target 1.1.0. These releases are not yet published. The [GitHub Action](github-action/README.md) is also not yet published.
 - **MCP** — Connect over Streamable HTTP at `/mcp`. Begin with `start_trial`, then use `anchor_hash` and `check_record`. Use `review_session` to anchor a structured session entry and `trace_record` to inspect a decision. Call `tools/list` for the exhaustive catalog and argument schemas. [MCP guide](docs/mcp.md)
-- **Payments** — Read `GET /v1/pricing` for current rates. [x402](docs/x402.md) takes USDC on Solana per request. Commerce uses $KALLIDO, an SPL token on Solana. For prepaid packs, Stripe is an additional payment option alongside USDC. Start at `POST /api/credits/stripe/checkout` and poll `GET /api/credits/stripe/status/:session_id`. A signed Stripe webhook triggers the credit grant.
+- **Payments** — Read `GET /v1/pricing` for current rates. [x402](docs/x402.md) takes USDC on Solana per request. Commerce uses $KALLI, an SPL token on Solana. For prepaid packs, Stripe is an additional payment option alongside USDC. Start at `POST /api/credits/stripe/checkout` and poll `GET /api/credits/stripe/status/:session_id`. A signed Stripe webhook triggers the credit grant.
 - **Public profiles** — Track Record scores range from 0 to 100. Grades are New (0–24), Established (25–49), Proven (50–74) and Exemplary (75–100). See the [calculation](docs/architecture.md#track-record).
 
 ## Run your own instance

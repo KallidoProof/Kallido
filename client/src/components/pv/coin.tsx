@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const PAW = "M16.5 10h4v2h-4zM22.5 10h4v2h-4zM14.5 12h6v2h-6zM22.5 12h6v2h-6zM10.5 14h2v2h-2zM14.5 14h6v2h-6zM22.5 14h6v2h-6zM30.5 14h2v2h-2zM8.5 16h6v2h-6zM16.5 16h4v2h-4zM22.5 16h4v2h-4zM28.5 16h6v2h-6zM8.5 18h6v2h-6zM28.5 18h6v2h-6zM10.5 20h4v2h-4zM18.5 20h6v2h-6zM28.5 20h4v2h-4zM16.5 22h10v2h-10zM14.5 24h14v2h-14zM12.5 26h18v2h-18zM12.5 28h18v2h-18zM14.5 30h14v2h-14zM16.5 32h4v2h-4zM22.5 32h4v2h-4z";
-const RING = "$KALLIDO · SOLANA · PROOF BEFORE ACTION · CALLED IT · ";
+const RING = "$KALLI · SOLANA · PROOF BEFORE ACTION · CALLED IT · ";
 const THICKNESS = 22;
 const EDGE = Array.from({ length: 12 }, (_, i) => -THICKNESS / 2 + (i * THICKNESS) / 11);
 
@@ -14,14 +14,14 @@ function Face({ id, back = false }: { id: string; back?: boolean }) {
       <circle cx="150" cy="150" r="104" className="tk-coin__dots" />
       <text className="tk-coin__ring"><textPath href={`#${id}`} textLength={766} lengthAdjust="spacing">{RING}</textPath></text>
       {back
-        ? <text x="150" y="165" textAnchor="middle" className="tk-coin__name">$KALLIDO</text>
+        ? <text x="150" y="165" textAnchor="middle" className="tk-coin__name">$KALLI</text>
         : <path transform="translate(86 84) scale(3.1)" d={PAW} className="tk-coin__tick" />}
     </svg>
   );
 }
 
 /**
- * The $KALLIDO coin as a solid object. It sways at rest, leans toward the pointer
+ * The $KALLI coin as a solid object. It sways at rest, leans toward the pointer
  * and turns over when pressed. All motion is one spring written to a transform.
  */
 export function Coin() {

@@ -124,7 +124,7 @@ describe.skipIf(!rpc)("local Solana node", () => {
     expect(await prices.getKallidoTokenProgram()).toBe(TOKEN_2022);
     const quote = await prices.quoteKallido(0.01);
     expect(quote.mode).toBe("pump");
-    // $0.01 / (3e-8 SOL × $200) ≈ 1666.67 KALLIDO
+    // $0.01 / (3e-8 SOL × $200) ≈ 1666.67 KALLI
     expect(Number(quote.amountBaseUnits) / 1e6).toBeCloseTo(1666.67, 1);
   });
 });

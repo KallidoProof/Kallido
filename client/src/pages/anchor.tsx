@@ -162,9 +162,9 @@ export default function Anchor() {
         }
       }
 
-      setSignatureStep("Getting the live $KALLIDO quote…");
+      setSignatureStep("Getting the live $KALLI quote…");
       const { priceUsd, kallido } = await fetchKallidoQuote();
-      setSignatureStep(`Review the wallet payment of $${priceUsd} = ${formatKallido(kallido.price_kallido, kallido.decimals)} KALLIDO`);
+      setSignatureStep(`Review the wallet payment of $${priceUsd} = ${formatKallido(kallido.price_kallido, kallido.decimals)} KALLI`);
       const paymentTxHash = await payKallido(user.walletAddress, kallido, setSignatureStep);
 
       setSignatureStep("Checking the transfer before writing the hash to Solana…");
@@ -333,7 +333,7 @@ export default function Anchor() {
               <RecordTimeline
                 label="Anchor status"
                 steps={[
-                  { label: "Payment received", detail: "Your $KALLIDO transfer was verified", state: "done" },
+                  { label: "Payment received", detail: "Your $KALLI transfer was verified", state: "done" },
                   {
                     label: "Transaction signature",
                     detail: anchorResult.txHash ? `${anchorResult.txHash.slice(0, 10)}…${anchorResult.txHash.slice(-6)}` : "Being prepared",
@@ -612,7 +612,7 @@ export default function Anchor() {
                       <div className="cp-note cp-note--warn" data-testid="notice-kallido-closed">
                         <PvIcon name="clock" />
                         <p className="cp-note__b">
-                          File ready. Wallet signing becomes available when $KALLIDO payments open.
+                          File ready. Wallet signing becomes available when $KALLI payments open.
                         </p>
                       </div>
                     ) : null}
@@ -665,14 +665,14 @@ export default function Anchor() {
                     <span className="pv-stat cp-price__v" data-testid="text-anchor-price">
                       {typeof pricing?.price_usd === "number" ? `$${pricing.price_usd.toFixed(2)}` : "—"}
                     </span>
-                    <span className="cp-price__k">paid in $KALLIDO</span>
+                    <span className="cp-price__k">paid in $KALLI</span>
                   </div>
                   <p className="cp-avail" data-testid="text-kallido-availability">
                     <span className={kallidoOpen ? "pv-led" : "pv-led pv-led--off"} aria-hidden="true" />
                     {pricing
                       ? kallidoOpen
-                        ? "$KALLIDO payments are open"
-                        : "$KALLIDO payments are not available yet."
+                        ? "$KALLI payments are open"
+                        : "$KALLI payments are not available yet."
                       : "Loading the current price…"}
                   </p>
                 </div>
@@ -685,7 +685,7 @@ export default function Anchor() {
                 <div className="cp-panel__b">
                   <ol className="cp-how">
                     <li><span className="cp-how__n"><span className="zo-t">1</span></span><span>SHA-256 runs in your browser. The file stays on this device.</span></li>
-                    <li><span className="cp-how__n"><span className="zo-t">2</span></span><span>Review the current quote and approve the $KALLIDO transfer in your wallet.</span></li>
+                    <li><span className="cp-how__n"><span className="zo-t">2</span></span><span>Review the current quote and approve the $KALLI transfer in your wallet.</span></li>
                     <li><span className="cp-how__n"><span className="zo-t">3</span></span><span>After checking the transfer, Kallido writes the hash to Solana.</span></li>
                   </ol>
                 </div>

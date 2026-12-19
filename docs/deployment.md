@@ -8,7 +8,7 @@ Provision Node.js 22 LTS, npm and PostgreSQL. The application uses a TCP driver 
 2. Generate separate random values for `SESSION_SECRET` and `WEBHOOK_SIGNING_SECRET`. Set `PUBLIC_BASE_URL` to the externally visible HTTPS origin. Set `TRUST_PROXY_HOPS` to the proxy count on the actual request path.
 3. Select `SOLANA_CLUSTER`: `devnet` for testing, `mainnet` for production. Point `SOLANA_RPC_URL` at a dedicated RPC provider; the public endpoints are rate-limited. Nothing has to be deployed on-chain: records are memos of the SPL Memo program.
 4. Store the operator keypair in `KALLIDO_OPERATOR_SECRET_KEY` (base58 or the JSON byte array that `solana-keygen` writes) in server secrets only. Check the operator address in `GET /v1/chain` and fund it with SOL: one record costs about 0.000005 SOL plus any priority fee.
-5. Configure only the payment methods you intend to offer: `$KALLIDO` (`KALLIDO_MINT`, `KALLIDO_TREASURY_ADDRESS`), x402 USDC (`X402_PAY_TO`) and Stripe. [Environment variables](environment-variables.md)
+5. Configure only the payment methods you intend to offer: `$KALLI` (`KALLIDO_MINT`, `KALLIDO_TREASURY_ADDRESS`), x402 USDC (`X402_PAY_TO`) and Stripe. [Environment variables](environment-variables.md)
 
 ## Install, migrate and start
 

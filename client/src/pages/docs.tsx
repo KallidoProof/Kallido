@@ -232,7 +232,7 @@ export const ENDPOINT_GROUPS: EndpointGroup[] = [
       read("/v1/pricing", "Look up the current rate before estimating the cost of a write."),
       read("/v1/commerce/products", "Read the anchor product description and its payment terms."),
       {
-        ...post("/v1/commerce/checkout", "Open a checkout with the payer’s ed25519 message signature. Follow the returned execution instructions for a $KALLIDO transfer on Solana. Use the amount and recipient from that checkout.", bearer,
+        ...post("/v1/commerce/checkout", "Open a checkout with the payer’s ed25519 message signature. Follow the returned execution instructions for a $KALLI transfer on Solana. Use the amount and recipient from that checkout.", bearer,
           `"$(jq -n --arg h '${hash}' --arg w "$PAYER_WALLET" --arg s "$PAYER_SIGNATURE" \\\n    '{product_id:"anchor",inputs:{hash:$h,name:"order-demo.txt"},payer_wallet:$w,payer_wallet_signature:$s}')"`),
         body: { product_id: "anchor", inputs: "Digest, name and optional author.", payer_wallet: "Paying Solana address (base58).",
           payer_wallet_signature: "Sign four lines separated by LF. Kallido checkout v1\nproduct: anchor\nhash: <hash>\npayer: <payer_wallet>" },

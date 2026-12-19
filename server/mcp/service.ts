@@ -22,7 +22,7 @@ export function service({ baseUrl, request, currentPriceUsd }: Context) {
             service: "Kallido",
             tagline: "Intend → Anchor → Act",
             description: "Kallido anchors a digest on Solana before the action. Record a stated rationale, keep private reasoning local and check finality. Link the outcome after execution.",
-            pricing: { amount: priceUsd.toString(), currency: "USD", payment_method: "$KALLIDO", note: "Paid in $KALLIDO at current exchange rate" },
+            pricing: { amount: priceUsd.toString(), currency: "USD", payment_method: "$KALLI", note: "Paid in $KALLI at current exchange rate" },
             capabilities: [
               `start_trial — Register for ${TRIAL_QUOTA} free entries.`,
               "anchor_hash — Submit a local digest.",

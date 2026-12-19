@@ -415,7 +415,7 @@ deploy(release)`} />
               {[
                 ["Anchoring ledger", "Solana · SPL Memo program · see /v1/chain"],
                 ["Hash algorithm", "SHA-256"],
-                ["Payment", "USDC on Solana via x402, or $KALLIDO · see /v1/pricing"],
+                ["Payment", "USDC on Solana via x402, or $KALLI · see /v1/pricing"],
                 ["Free trial", "10 records without a wallet"],
                 ["MCP integration", "MCP endpoint · /mcp"],
                 ["Python SDK", "Not yet published"],

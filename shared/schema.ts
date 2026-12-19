@@ -254,7 +254,7 @@ export interface ACPCheckoutResponse {
     chain_id: string;
     network: "mainnet" | "devnet" | "localnet";
     token: string | null;
-    token_symbol: "KALLIDO";
+    token_symbol: "KALLI";
     token_decimals: number | null;
     pay_to: string | null;
     amount_base_units: string;

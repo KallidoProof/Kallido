@@ -34,7 +34,7 @@ export async function fetchKallidoQuote(): Promise<{ priceUsd: number; kallido: 
   if (!r.ok) throw new KallidoPaymentError("quote", "Could not load the current price.");
   const body = await r.json();
   if (!body?.kallido?.available) {
-    throw new KallidoPaymentError("quote", body?.kallido?.reason ? `$KALLIDO price unavailable: ${body.kallido.reason}` : "$KALLIDO payments are not available yet.");
+    throw new KallidoPaymentError("quote", body?.kallido?.reason ? `$KALLI price unavailable: ${body.kallido.reason}` : "$KALLI payments are not available yet.");
   }
   return { priceUsd: body.price_usd, kallido: body.kallido as KallidoQuoteInfo };
 }
@@ -96,14 +96,14 @@ export async function payKallido(expectedWallet: string, quote: KallidoQuoteInfo
   if (!latest?.blockhash) throw new KallidoPaymentError("network", "Solana is not reachable right now. Try again in a moment.");
 
   const transaction = await buildKallidoTransfer(expectedWallet, quote, latest);
-  onStep?.(`Confirm the payment of ${formatKallido(quote.price_kallido, quote.decimals)} KALLIDO in your wallet…`);
+  onStep?.(`Confirm the payment of ${formatKallido(quote.price_kallido, quote.decimals)} KALLI in your wallet…`);
   let signature: string;
   try {
     const [result] = await sender.signAndSendTransaction({ account, transaction, chain: standardChain(chain.cluster) });
     signature = bs58.encode(result.signature);
   } catch (e) {
     if (isUserRejection(e)) throw new KallidoPaymentError("rejected", "You declined the transfer. No payment was submitted.");
-    throw new KallidoPaymentError("send", "Transfer submission failed. Check the $KALLIDO balance and a little SOL for the network fee.");
+    throw new KallidoPaymentError("send", "Transfer submission failed. Check the $KALLI balance and a little SOL for the network fee.");
   }
 
   onStep?.("Waiting for Solana to confirm the payment…");

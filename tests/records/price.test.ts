@@ -96,13 +96,13 @@ it("reads the pump.fun curve, then the PumpSwap pool after graduation, and quote
   expect(await rate.getKallidoTokenProgram()).toBe("TokenzQdBNbLqP5VEhdkAS5EPFLC1PHnBqCXEpPxuEb");
   const quote = await rate.quoteKallido(0.01);
   expect(quote.mode).toBe("pump");
-  // $0.01 / (3e-8 SOL × $150) = 2222.2… KALLIDO, rounded up to whole base units.
+  // $0.01 / (3e-8 SOL × $150) = 2222.2… KALLI, rounded up to whole base units.
   expect(Number(quote.amountBaseUnits) / 1e6).toBeCloseTo(2222.2223, 3);
 
   graduated = true;
   await expect(rate.readSpotPriceInSol()).rejects.toThrow(/KALLIDO_PUMPSWAP_POOL/);
   vi.stubEnv("KALLIDO_PUMPSWAP_POOL", pool);
-  // 40 SOL against 200,000,000 KALLIDO in the pool vaults.
+  // 40 SOL against 200,000,000 KALLI in the pool vaults.
   expect(await rate.readSpotPriceInSol()).toBeCloseTo(2e-7, 15);
   vi.stubEnv("KALLIDO_PUMPSWAP_POOL", walletAddress());
   await expect(rate.readSpotPriceInSol()).rejects.toThrow(/pool not found/);

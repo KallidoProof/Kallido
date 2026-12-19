@@ -579,7 +579,7 @@ ${schemaScript("SoftwareApplication", {
     "Bearer authentication",
     "MCP tools",
     "USDC payments via x402",
-    "Commerce checkout in $KALLIDO",
+    "Commerce checkout in $KALLI",
     "Session review",
     "Decision traces",
     "Public record sheets",
@@ -666,8 +666,8 @@ function renderDemoPage(baseUrl: string): string {
 }
 
 function renderTokenPage(baseUrl: string): string {
-  const title = "$KALLIDO token | Kallido";
-  const description = "$KALLIDO is the Kallido token on Solana. Use it to pay for records. Check the one official mint address before you buy.";
+  const title = "$KALLI token | Kallido";
+  const description = "$KALLI is the Kallido token on Solana. Use it to pay for records. Check the one official mint address before you buy.";
   return renderPage(baseUrl, {
     path: "/token",
     title,
@@ -676,9 +676,9 @@ function renderTokenPage(baseUrl: string): string {
     compact: true,
     sections: [
 `<main>
-  <div class="kicker">$KALLIDO · Solana token</div>
-  <h1>$KALLIDO pays for <em>proof.</em></h1>
-  <p>$KALLIDO is the Kallido token on Solana. Use it to pay for records instead of USDC or a card. A record keeps its dollar price; the amount of $KALLIDO follows the market price.</p>`,
+  <div class="kicker">$KALLI · Solana token</div>
+  <h1>$KALLI pays for <em>proof.</em></h1>
+  <p>$KALLI is the Kallido token on Solana. Use it to pay for records instead of USDC or a card. A record keeps its dollar price; the amount of $KALLI follows the market price.</p>`,
 `  <div class="loop">
     <div class="step"><strong>Launch</strong><span>Fair launch on pump.fun.</span></div>
     <div class="step"><strong>Standard</strong><span>SPL Token-2022 on Solana.</span></div>
@@ -972,7 +972,7 @@ async function renderAgentsPage(baseUrl: string): Promise<string> {
   </section>`,
 `  <section>
     <h2>Connections and payment</h2>
-    <p>The current rate is $${priceUsd.toFixed(2)} per record. Read <a href="${baseUrl}/v1/pricing">live pricing</a> before payment. For x402, authorize the HTTP 402 quote in USDC on Solana. For Commerce checkout, select the anchor product and follow its $KALLIDO transfer instructions.</p>
+    <p>The current rate is $${priceUsd.toFixed(2)} per record. Read <a href="${baseUrl}/v1/pricing">live pricing</a> before payment. For x402, authorize the HTTP 402 quote in USDC on Solana. For Commerce checkout, select the anchor product and follow its $KALLI transfer instructions.</p>
     <p>The Python and JavaScript SDKs are not yet published.</p>
   </section>`,
 `  <section>
@@ -1053,7 +1053,7 @@ async function renderAgentContextPage(baseUrl: string): Promise<string> {
     <h2>Connect with MCP</h2><p>Send JSON-RPC requests to <code>POST /mcp</code>. Request tools/list for argument schemas. Read <code>kallido://spec/v1</code> for the recording rules.</p>
   </section>`,
 `  <section>
-    <h2>Budget for records</h2><p>Current quote per record: $${priceUsd.toFixed(2)}. Check <a href="${baseUrl}/v1/pricing">/v1/pricing</a> at submission. Use Commerce for a $KALLIDO checkout or x402 for USDC on Solana.</p>
+    <h2>Budget for records</h2><p>Current quote per record: $${priceUsd.toFixed(2)}. Check <a href="${baseUrl}/v1/pricing">/v1/pricing</a> at submission. Use Commerce for a $KALLI checkout or x402 for USDC on Solana.</p>
   </section>`,
 `  <section>
     <h2>Choose credentials</h2><p>The trial grants 10 records. Store the kd_ key securely. Wallet operators can manage keys in settings. An x402 request can instead carry a signed payment.</p>

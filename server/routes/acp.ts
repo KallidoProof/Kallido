@@ -75,7 +75,7 @@ export function registerAcpRoutes(app: Express) {
           type: "fixed",
           amount: priceUsd.toString(),
           currency: "USD",
-          note: "Current live price, converted to $KALLIDO at checkout based on the current exchange rate. See /v1/pricing for the quoted USD rate.",
+          note: "Current live price, converted to $KALLI at checkout based on the current exchange rate. See /v1/pricing for the quoted USD rate.",
         },
         inputs: {
           hash: "SHA-256 hash of the file (64 character hex string)",
@@ -91,7 +91,7 @@ export function registerAcpRoutes(app: Express) {
           explorer_url: "Link to view transaction on explorer",
         },
         checkout_requirements: {
-          payer_wallet: "Required (non-admin). The Solana wallet address (base58) that will send the $KALLIDO payment.",
+          payer_wallet: "Required (non-admin). The Solana wallet address (base58) that will send the $KALLI payment.",
           payer_wallet_signature: "Required (non-admin). ed25519 signature by payer_wallet over the UTF-8 message, base58 encoded (64 bytes).",
           message_format: "Kallido checkout v1\nproduct: anchor\nhash: <hash>\npayer: <payer_wallet>",
           message_format_example: "Kallido checkout v1\nproduct: anchor\nhash: <sha256_hash>\npayer: <base58 address>",
@@ -150,7 +150,7 @@ export function registerAcpRoutes(app: Express) {
           status: "ready", expires_at: expires.toISOString(),
           execution: {
             type: "spl_token_transfer", mode: "direct", network: getNetwork(), chain_id: getChainId(),
-            token, token_symbol: "KALLIDO", token_decimals: price?.decimals ?? null, payer_wallet: payerWallet,
+            token, token_symbol: "KALLI", token_decimals: price?.decimals ?? null, payer_wallet: payerWallet,
             pay_to: receiver, amount_base_units: price?.priceKallido ?? "0",
             instructions: "Send the quoted token amount with TransferChecked to the associated token account of pay_to (create it idempotently if missing), then submit checkout_id and the transaction signature as tx_hash to /v1/commerce/confirm.",
           },

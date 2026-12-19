@@ -29,7 +29,7 @@ For multiple files, send `{"files":[{"name":"plan.txt","hash":"<64 hex>"}]}` to 
 
 Read `GET /v1/pricing` before quoting a price. [x402](x402.md) covers a single new digest per payment in USDC on Solana. For prepaid credits, read `GET /api/credits/packages` and choose an available pack. Use `POST /api/credits/purchase` and `POST /api/credits/confirm` for a USDC purchase. Card checkout returns `checkout_url` and `session_id`. Poll `GET /api/credits/stripe/status/:session_id` while the signed Stripe webhook is pending.
 
-For $KALLIDO on Solana, get the product from `GET /v1/commerce/products`. For product `anchor`, sign the following message with the paying wallet (`signMessage`). Substitute the digest and the wallet address exactly as the wallet shows it and use LF between lines.
+For $KALLI on Solana, get the product from `GET /v1/commerce/products`. For product `anchor`, sign the following message with the paying wallet (`signMessage`). Substitute the digest and the wallet address exactly as the wallet shows it and use LF between lines.
 
 ```text
 Kallido checkout v1

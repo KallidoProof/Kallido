@@ -333,7 +333,7 @@ export function registerAgentsRoutes(app: Express) {
           note: "Send X-PAYMENT header instead of Authorization",
         },
         kallido: {
-          description: "Pay in $KALLIDO on Solana via Commerce checkout",
+          description: "Pay in $KALLI on Solana via Commerce checkout",
           endpoint: `POST ${baseUrl}/v1/commerce/checkout`,
         },
       },
@@ -711,7 +711,7 @@ export function registerAgentsRoutes(app: Express) {
             acp: {
               method: "POST",
               url: `${baseUrl}/v1/commerce/checkout`,
-              note: "Pay in $KALLIDO on Solana",
+              note: "Pay in $KALLI on Solana",
             },
           },
         };
