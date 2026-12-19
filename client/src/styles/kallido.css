@@ -127,7 +127,7 @@ p > .pv-lk:hover, .dc-note__b > .pv-lk:hover { color: var(--pv-accent-text); tex
 @keyframes pv-stamp { 0% { transform: scale(1.9) rotate(-30deg); opacity: 0; } 55% { transform: scale(.94) rotate(-10deg); opacity: 1; } 100% { transform: scale(1) rotate(-12deg); opacity: 1; } }
 .pv-nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; background: transparent; transition: background .25s, border-color .25s; }
 .pv-nav.is-scrolled, .pv-nav.is-open { background: var(--pv-nav-bg); backdrop-filter: blur(10px) saturate(1.1); border-bottom-color: var(--pv-ink-faint); }
-.pv-nav__in { max-width: 1440px; margin: 0 auto; height: 64px; padding: 0 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.pv-nav__in { max-width: 1440px; margin: 0 auto; height: 64px; padding: 0 32px; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; align-items: center; gap: 16px; }
 .pv-nav__brand { display: inline-flex; align-items: center; gap: 10px; justify-self: start; color: var(--pv-ink); }
 .pv-nav__brand svg { width: 28px; height: 28px; }
 .pv-nav__brand span { font: 400 1.18rem/1 var(--font-serif); letter-spacing: -.02em; text-box: trim-both cap alphabetic; }
