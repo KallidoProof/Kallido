@@ -8,6 +8,7 @@ import { StatusIndicator } from "@/components/status-indicator";
 import { PvIcon } from "@/components/pv/icons";
 import { LedgerCheck } from "@/components/pv/ledger-check";
 import { formatUtc, HashBlock, LocalFileCheck, RecordLoading, RecordMissing, RecordRow, RecordTimeline } from "@/components/pv/record";
+import { useStatedPlan } from "@/lib/stated-plan";
 import type { PublicRecordDetail } from "@shared/schema";
 import { safeHref } from "@shared/url";
 
@@ -44,6 +45,8 @@ export default function RecordPage() {
     queryKey: ["/v1/decisions", decisionIdForDrift, "drift"],
     enabled: !!decisionIdForDrift,
   });
+
+  const { plan, matches } = useStatedPlan(anchor?.metadata, anchor?.hash ?? "");
 
   const handleCopy = async (text: string) => {
     const success = await copyToClipboard(text);
@@ -134,6 +137,25 @@ export default function RecordPage() {
                   <span className="pv-mono-caps" style={{ color: "var(--pv-ink-mid)" }}>File</span>
                   <h2 data-testid="text-record-name">{anchor.name}</h2>
                 </div>
+
+                {plan && (
+                  <RecordRow title="Why" caption="Stated by the agent" testId="row-record-why">
+                    <p className="rc-why" data-testid="text-record-why">{plan.rationale}</p>
+                    {plan.action && <div className="rc-block"><span className="rc-k">Action</span><p className="rc-why__v">{plan.action}</p></div>}
+                    {plan.actor && <div className="rc-block"><span className="rc-k">Agent</span><p className="rc-why__v">{plan.actor}</p></div>}
+                    {matches !== null && (
+                      <div className="rc-block" data-testid="text-why-check">
+                        <span className={matches ? "pv-tag pv-tag--ok" : "pv-tag pv-tag--q"}>
+                          {matches && <PvIcon name="check" />}
+                          <span className="zo-t">{matches ? "Matches fingerprint" : "Label only"}</span>
+                        </span>
+                        <p className="rc-note">{matches
+                          ? "Your browser hashed this text and got the fingerprint below. The text has not changed since it was recorded."
+                          : "The fingerprint below was not made from this text alone. Compare it with the original file."}</p>
+                      </div>
+                    )}
+                  </RecordRow>
+                )}
 
                 <RecordRow title="Commitment" caption="File fingerprint">
                   <HashBlock

@@ -19,6 +19,8 @@ Intend → Anchor → Act is the accountability pattern. Kallido records each co
 | Capture the result | Hash the result locally, then create the outcome record with `metadata.intent_record_id` set to the saved intent UUID. |
 | Link | Send `intent_record_id` and `outcome_record_id` to `POST /v1/alignment/link` under the same key owner. Retain the execution receipt to show when the external action occurred. |
 
+To publish the reason with a verifiable match, hash compact JSON that holds only `actor`, `action` and `rationale`, in that order and without a trailing newline. Send the same three values as `metadata`. Explorer then shows the reason beside the record, and the record page recomputes the hash in the reader's browser. Text that does not reproduce the hash is marked "Label only" and stays out of the Explorer list.
+
 An individual write returns 201 for a new record or 200 for a visible duplicate. If a response is lost, look up the hash before retrying. An existing entry may describe an earlier decision. Verify the referenced actor and context before relying on it.
 
 For multiple files, send `{"files":[{"name":"plan.txt","hash":"<64 hex>"}]}` to `POST /v1/records/batch`. Replace the placeholder with a real digest. The limit is 40 files per request. Inspect `results` in input order, including per-item failures. For polling, `GET /v1/records/status?ids=…` accepts up to 50 comma-separated record IDs. A hidden or unknown ID returns `not_found`. For notifications, follow the [webhook receiver instructions](../README.md#webhooks).

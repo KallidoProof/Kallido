@@ -39,6 +39,8 @@
 .rc-row__v { min-width: 0; }
 .rc-mono { font: 400 .86rem/1.5 var(--font-mono); overflow-wrap: anywhere; }
 .rc-strong { font-weight: 600; }
+.rc-why { font: 400 1.2rem/1.45 var(--font-serif); overflow-wrap: anywhere; }
+.rc-why__v { margin-top: 8px; overflow-wrap: anywhere; }
 .rc-sub { margin-bottom: 12px; font: 400 1.1rem/1.25 var(--font-serif); }
 .rc-note { margin-top: 6px; font: 400 .74rem/1.5 var(--font-mono); color: var(--pv-ink-mid); overflow-wrap: anywhere; }
 .rc-text { font-size: .94rem; line-height: 1.6; }

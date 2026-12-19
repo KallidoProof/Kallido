@@ -1,12 +1,13 @@
 import { apiErrorMessage } from "@/lib/api-error";
 import type { PublicRecordDetail } from "@shared/schema";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { PublicSiteFooter, PublicSiteHeader } from "@/components/public-site-chrome";
 import { WalletLoginModal } from "@/components/wallet-login-modal";
 import { PvIcon, PvMark } from "@/components/pv/icons";
 import { CodeBlock } from "@/components/pv/code";
 import { trackEvent } from "@/lib/analytics";
+import { useStatedPlan } from "@/lib/stated-plan";
 import "@/styles/explorer.css";
 
 
@@ -20,6 +21,7 @@ type ExplorerItem = {
   explorer_url: string | null;
   agent: { name: string | null; wallet: string };
   channel: "api" | "x402" | "acp" | "web";
+  metadata?: unknown;
 };
 type ExplorerPage = {
   items: PublicRecordDetail[];
@@ -226,7 +228,8 @@ function RecordsTab({ q, status, onStatus }: { q: string; status: Status; onStat
             </thead>
             <tbody>
               {items.map((it) => (
-                <tr key={it.record_id} className={fresh.has(it.record_id) ? "is-fresh" : undefined}>
+                <Fragment key={it.record_id}>
+                <tr className={fresh.has(it.record_id) ? "is-fresh" : undefined}>
                   <td><div className="pv-cell ex-when" title={utc(it.created_at)}><span className="zo-t">{ago(it.created_at, now)}</span></div></td>
                   <td><div className="pv-cell"><a href={`/record/${encodeURIComponent(it.record_id)}`} className="ex-link"><span className="zo-t">{short(it.record_id, 8, 4)}</span></a></div></td>
                   <td>
@@ -249,6 +252,8 @@ function RecordsTab({ q, status, onStatus }: { q: string; status: Status; onStat
                     </div>
                   </td>
                 </tr>
+                <WhyRow metadata={it.metadata} hash={it.hash} />
+                </Fragment>
               ))}
             </tbody>
           </table>
@@ -263,6 +268,23 @@ function RecordsTab({ q, status, onStatus }: { q: string; status: Status; onStat
         </div>
       )}
     </div>
+  );
+}
+
+/** The published reason, listed only when it is the text the record's fingerprint was made from. */
+function WhyRow({ metadata, hash }: { metadata: unknown; hash: string }) {
+  const { plan, matches } = useStatedPlan(metadata, hash);
+  if (!plan || !matches) return null;
+  return (
+    <tr className="ex-why" data-testid="row-explorer-why">
+      <td colSpan={7}>
+        <div className="ex-why__in">
+          <span className="ex-why__k"><span className="zo-t">Why</span></span>
+          <p className="ex-why__t">{plan.action ? <strong>{plan.action}. </strong> : null}{plan.rationale}</p>
+          <span className="pv-tag pv-tag--ok"><PvIcon name="check" /><span className="zo-t">Matches fingerprint</span></span>
+        </div>
+      </td>
+    </tr>
   );
 }
 

@@ -31,6 +31,12 @@
 .ex-table-wrap { position: relative; overflow-x: auto; }
 .ex-table { min-width: 880px; }
 .ex-table tbody tr { transition: background .6s; }
+.ex-table tbody tr:has(+ .ex-why) td { border-bottom: 0; }
+.ex-table .ex-why td { height: auto; padding: 0 14px 14px; }
+.ex-why__in { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-left: 3px solid var(--pv-accent); background: var(--pv-paper-light); }
+.ex-why__k { display: inline-flex; align-items: center; flex: none; font: 600 .6rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--pv-ink-mid); }
+.ex-why__t { flex: 1; min-width: 0; margin: 0; font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ex-why .pv-tag { flex: none; }
 .ex-table tbody tr.is-fresh td { background: var(--pv-accent-tint); }
 .ex-when { font: 500 .74rem/1 var(--font-mono); color: var(--pv-ink-soft); white-space: nowrap; }
 .ex-link { color: var(--pv-accent-text); font: 600 .76rem/1 var(--font-mono); border-bottom: 1px solid transparent; }
